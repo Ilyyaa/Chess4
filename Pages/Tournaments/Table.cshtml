@@ -1,0 +1,26 @@
+﻿@page
+@model tournamenttableModel
+
+<h2>Турнирная таблица</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Очки</th>
+            <th>Sonnebornberger</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.TournamentTables)
+        {
+            <tr>
+                <td>@p.IDPlayer</td>
+                <td>@p.Name</td>
+                <td>@p.Score</td>
+                <td>@p.Sonnebornberger</td>
+            </tr>
+        }
+    </tbody>
+</table>

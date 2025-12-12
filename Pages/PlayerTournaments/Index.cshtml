@@ -1,0 +1,54 @@
+﻿@page
+@model Chess4.Pages.PlayerTournaments.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Счет
+            </th>
+            <th>
+                Sonnebornberger
+            </th>
+            <th>
+                Игрок
+            </th>
+            <th>
+                Турнир
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Playertournament) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Score)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sonnebornberger)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdplayerNavigation.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdtournamentNavigation.Name)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Idplayertournament">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Idplayertournament">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Idplayertournament">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,55 @@
+﻿@page
+@model Chess4.Pages.Games.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Игрок за белых
+            </th>
+            <th>
+                Результат
+            </th>
+            <th>
+                Раунд
+            </th>
+            <th>
+                Игрок за черных
+            </th>
+            <th>
+                Турнир
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Game) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdwhiteplayerNavigation.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdresultNavigation.Result1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdroundNavigation.Idround)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdblackplayerNavigation.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdroundNavigation.IdtournamentNavigation.Name)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Idgame">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Idgame">Details</a> |
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

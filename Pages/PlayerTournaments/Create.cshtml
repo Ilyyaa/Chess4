@@ -1,0 +1,47 @@
+﻿@page
+@model Chess4.Pages.PlayerTournaments.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Playertournament</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="PlayerTournament.Idplayer" class="control-label"></label>
+                <select asp-for="PlayerTournament.Idplayer"
+                        asp-items="Model.PlayerList"
+                        class="form-control">
+                    <option value="">-- выберите игрока --</option>
+                </select>
+                <span asp-validation-for="PlayerTournament.Idplayer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlayerTournament.Idtournament" class="control-label"></label>
+                <select asp-for="PlayerTournament.Idtournament"
+                        asp-items="Model.TournamentList"
+                        class="form-control">
+                    <option value="">-- выберите турнир --</option>
+                </select>
+                <span asp-validation-for="PlayerTournament.Idtournament" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

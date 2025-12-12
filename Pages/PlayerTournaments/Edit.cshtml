@@ -1,0 +1,50 @@
+﻿@page
+@model Chess4.Pages.PlayerTournaments.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Playertournament</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Playertournament.Idplayer" class="control-label"></label>
+                <select asp-for="Playertournament.Idplayer" class="form-control" asp-items="ViewBag.Idplayer"></select>
+                <span asp-validation-for="Playertournament.Idplayer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Playertournament.Idtournament" class="control-label"></label>
+                <select asp-for="Playertournament.Idtournament" class="form-control" asp-items="ViewBag.Idtournament"></select>
+                <span asp-validation-for="Playertournament.Idtournament" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Playertournament.Idplayertournament" />
+            <div class="form-group">
+                <label asp-for="Playertournament.Score" class="control-label"></label>
+                <input asp-for="Playertournament.Score" class="form-control" />
+                <span asp-validation-for="Playertournament.Score" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Playertournament.Sonnebornberger" class="control-label"></label>
+                <input asp-for="Playertournament.Sonnebornberger" class="form-control" />
+                <span asp-validation-for="Playertournament.Sonnebornberger" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

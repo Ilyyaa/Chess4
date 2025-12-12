@@ -1,0 +1,24 @@
+﻿@page
+@model Chess4.Pages.GenerateModel
+<h2>Генерация раундов</h2>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-success">@TempData["msg"]</div>
+}
+
+<form method="post">
+    <div class="form-group">
+        <label for="TournamentId">Турнир</label>
+        <select asp-for="Tournament.Idtournament"
+                asp-items="Model.TournamentList"
+                class="form-control">
+            <option value="">-- выберите турнир --</option>
+        </select>
+        <span asp-validation-for="Tournament.Idtournament" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">
+        Сгенерировать раунды
+    </button>
+</form>
